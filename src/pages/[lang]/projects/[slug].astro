@@ -103,7 +103,8 @@ const num = (n: number) => new Intl.NumberFormat(lang === 'ar' ? 'ar-KW-u-nu-lat
   .page-head h1 { font-size: var(--step-3); max-inline-size: 28ch; }
   .page-head .loc { color: var(--muted); }
   .hero { aspect-ratio: 16 / 9; overflow: hidden; }
-  .hero :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* Anchored low: architectural images carry sky at the top, and the entrance matters more. */
+  .hero :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 70%; }
   .render-note { margin-block-start: var(--space-xs); font-size: var(--step--1); color: var(--muted); }
   .body { display: grid; gap: var(--space-l); padding-block: var(--space-l); }
   @media (min-width: 52rem) { .body { grid-template-columns: 1fr 2fr; } }

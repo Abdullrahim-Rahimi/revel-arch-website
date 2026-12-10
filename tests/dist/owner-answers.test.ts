@@ -90,3 +90,58 @@ describe('brand colour', () => {
     expect(readFileSync('public/favicon.svg', 'utf8')).toMatch(/#006859/i);
   });
 });
+
+// Round 2 answers (10 Dec 2026): two real projects, the revised service list, the TV appearance.
+describe('round 2: projects', () => {
+  it('replaces the sample projects with the two real ones', () => {
+    for (const lang of ['en', 'ar']) {
+      const hrefs = load(`/${lang}/projects/`).querySelectorAll('[data-project-card] a').map((a) => a.getAttribute('href'));
+      expect(hrefs.sort()).toEqual([`/${lang}/projects/the-veil/`, `/${lang}/projects/villa-horizon/`]);
+      for (const old of ['courtyard-villa', 'family-villa', 'sea-chalet', 'mixed-use-building'])
+        expect(() => readRaw(`/${lang}/projects/${old}/`)).toThrow();
+    }
+  });
+  it('publishes the owner\'s facts for each project', () => {
+    const veil = load('/en/projects/the-veil/').querySelector('main')!.text;
+    expect(veil).toContain('The Veil Villa');
+    expect(veil).toContain('Al-Mutlaa');
+    expect(veil).toMatch(/930\s*m²/);
+    expect(veil).toContain('2023');
+    const horizon = load('/en/projects/villa-horizon/').querySelector('main')!.text;
+    expect(horizon).toContain('Al-Qusour');
+    expect(horizon).toMatch(/960\s*m²/);
+    expect(horizon).toContain('2024');
+  });
+  it.each(['en', 'ar'])('project pages in %s carry no placeholders of their own', (lang) => {
+    for (const slug of ['the-veil', 'villa-horizon']) {
+      const main = load(`/${lang}/projects/${slug}/`).querySelector('main')!;
+      const own = main.querySelectorAll('[data-placeholder]').filter((e) => e.getAttribute('data-placeholder') !== 'arabic-unreviewed');
+      expect(own).toHaveLength(0);
+      expect(main.text).not.toMatch(/\[[^\]]*\]/);
+    }
+  });
+});
+
+describe.each(['en', 'ar'] as const)('round 2: services in %s', (lang) => {
+  const root = load(`/${lang}/services/`);
+  it('only the stock images and the unconfirmed process remain placeholders', () => {
+    for (const s of root.querySelectorAll('section[data-service]')) {
+      for (const p of s.querySelectorAll('[data-placeholder]').filter((e) => e.getAttribute('data-placeholder') !== 'arabic-unreviewed'))
+        expect(p.classList.contains('media')).toBe(true);
+    }
+    expect(root.querySelector('main')!.text).not.toMatch(/\[[^\]]*\]/);
+  });
+  it('makes no permit or licensing claims the owner has not confirmed', () => {
+    expect(readRaw(`/${lang}/services/`)).not.toMatch(/licen[cs]|Municipality|permit|ترخيص|رخصة|بلدية/i);
+  });
+  it('offers supervision for Revēl\'s own projects only', () => {
+    expect(root.querySelector('#supervision')!.text).toMatch(lang === 'en' ? /only projects we have designed/ : /فقط على المشاريع التي صمّمناها/);
+  });
+});
+
+describe('round 2: press', () => {
+  it('mentions the Layali Al-Kuwait appearance on the about page', () => {
+    expect(load('/en/about/').querySelector('main')!.text).toContain('Layali Al-Kuwait');
+    expect(load('/ar/about/').querySelector('main')!.text).toContain('ليالي الكويت');
+  });
+});

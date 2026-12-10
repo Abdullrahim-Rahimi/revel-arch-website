@@ -1,18 +1,21 @@
 import { describe, it, expect } from 'vitest';
 import { load, ldOf } from './helpers';
 
-const SLUGS = ['courtyard-villa', 'family-villa', 'sea-chalet', 'mixed-use-building'];
+const SLUGS = ['the-veil', 'villa-horizon'];
 
 describe.each(['en', 'ar'] as const)('projects index /%s/projects/', (lang) => {
   const root = load(`/${lang}/projects/`);
   it('lists every project, all visible without JavaScript', () => {
     const cards = root.querySelectorAll('[data-project-card]');
-    expect(cards).toHaveLength(4);
+    expect(cards).toHaveLength(SLUGS.length);
     for (const c of cards) expect(c.getAttribute('hidden')).toBeUndefined();
   });
-  it('offers type filters', () => {
+  it('offers type filters only for the types present, and only when there is more than one', () => {
+    const types = ['villa', 'chalet', 'commercial'].filter((ty) =>
+      root.querySelectorAll('[data-project-card]').some((c) => c.getAttribute('data-type') === ty),
+    );
     const filters = root.querySelectorAll('[data-filter]').map((b) => b.getAttribute('data-filter'));
-    expect(filters).toEqual(['all', 'villa', 'chalet', 'commercial']);
+    expect(filters).toEqual(types.length > 1 ? ['all', ...types] : []);
   });
 });
 
@@ -46,13 +49,19 @@ describe.each(['en', 'ar'] as const)('project pages in %s', (lang) => {
 
 describe('project language switch', () => {
   it('points to the same project in the other language', () => {
-    expect(load('/en/projects/sea-chalet/').querySelector('a[data-lang-switch]')?.getAttribute('href')).toBe('/ar/projects/sea-chalet/');
+    expect(load('/en/projects/villa-horizon/').querySelector('a[data-lang-switch]')?.getAttribute('href')).toBe('/ar/projects/villa-horizon/');
   });
 });
 
-describe('render labelling', () => {
-  it('tells visitors when images are renders', () => {
-    expect(load('/en/projects/mixed-use-building/').querySelector('[data-render-note]')).not.toBeNull();
-    expect(load('/en/projects/sea-chalet/').querySelector('[data-render-note]')).toBeNull();
+describe.each(['en', 'ar'] as const)('render labelling in %s', (lang) => {
+  it('labels renders on the card and on the project page', () => {
+    const cards = load(`/${lang}/projects/`).querySelectorAll('[data-project-card]');
+    for (const card of cards) {
+      const href = card.querySelector('a')!.getAttribute('href')!;
+      const tagged = card.querySelector('.tag') !== null;
+      expect(load(href).querySelector('[data-render-note]') !== null).toBe(tagged);
+    }
+    // Both round-2 projects are under construction and shown as renders.
+    for (const slug of SLUGS) expect(load(`/${lang}/projects/${slug}/`).querySelector('[data-render-note]')).not.toBeNull();
   });
 });

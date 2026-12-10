@@ -63,7 +63,7 @@ describe('production build', () => {
     expect(robots).toContain('Sitemap: https://rvl.design/sitemap-index.xml');
   });
   it('does not mark content pages noindex', () => {
-    for (const p of ['/en/', '/ar/', '/en/about/', '/ar/projects/sea-chalet/'])
+    for (const p of ['/en/', '/ar/', '/en/about/', '/ar/projects/the-veil/'])
       expect(load(p, PROD).querySelector('meta[name=robots]')).toBeNull();
   });
   it('publishes a bilingual sitemap with alternates', () => {

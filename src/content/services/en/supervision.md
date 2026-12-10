@@ -1,22 +1,22 @@
 ---
-placeholder: true
-updated: "2026-11-14"
+placeholder: false
+imagePlaceholder: true
+updated: "2026-12-10"
 title: "Construction supervision"
-description: "Construction supervision in Kuwait: regular site visits that make sure your building is built as designed and approved."
-summary: "The architect stays with the project on site, so the building that is built is the building that was designed and approved."
-forWho: "Owners building a Revēl design, or any approved design, who want an accountable professional checking the work as it happens."
+description: "Construction supervision for buildings designed by Revēl, so the building on site matches the coordinated design drawings."
+summary: "We stay with our own projects on site, so the building that is built is the building that was designed."
+forWho: "Owners building a design by Revēl. We supervise only projects we have designed."
 deliverables:
-  - "Scheduled site inspections at key construction stages"
-  - "Checking work against approved drawings"
-  - "Answers to contractor questions and design clarifications"
-  - "Progress reports to the owner"
+  - "Site visits during construction"
+  - "Checking the work against the design drawings"
+  - "Design clarifications for the contractor"
 faq:
-  - q: "Is construction supervision required in Kuwait?"
-    a: "Yes. Kuwait Municipality requires a licensed engineering office to supervise the execution of building works, and the owner, contractor and supervising office share responsibility for compliance (Ministerial Decision 206/2009, Article 15). [Owner to confirm Revēl's licence covers supervision.]"
-  - q: "How often do you visit the site?"
-    a: "Visits follow the construction stages: foundations, structure, each slab, services and finishes, plus visits when the contractor needs a decision. We agree the visit schedule and reporting with you before work starts. [Owner to confirm.]"
+  - q: "Do you supervise projects designed by other offices?"
+    a: "No. Revēl provides construction supervision only for projects it has designed. Staying with our own designs on site means the team that coordinated the drawings is the team checking that they are followed, from the structure through to the finishes."
+  - q: "Why does supervision by the designer matter?"
+    a: "Even highly coordinated drawings only deliver their value if they are followed on site. Supervision keeps the design team involved during construction, so the contractor's questions are answered by the people who drew the building, and mistakes are caught before they are built in."
 order: 5
 image: "../../../assets/placeholders/ph-07.jpg"
 ---
 
-Drawings are a promise; supervision keeps it. [Owner to expand in 80–150 words.]
+Drawings are a promise; supervision keeps it. We supervise the buildings we design, so the care that went into coordinating every drawing carries through to the building on site.

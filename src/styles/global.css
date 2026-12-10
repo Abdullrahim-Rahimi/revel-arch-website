@@ -64,7 +64,9 @@ body {
 
 :lang(ar) body, body:lang(ar) { line-height: 1.85; }
 
-img, picture, svg, video { display: block; max-inline-size: 100%; block-size: auto; }
+img, svg, video { display: block; max-inline-size: 100%; block-size: auto; }
+/* <picture> adds no box of its own, so an <img> inside a fixed-ratio frame can fill it with object-fit. */
+picture { display: contents; }
 
 h1, h2, h3, h4 {
   margin: 0 0 var(--space-s);

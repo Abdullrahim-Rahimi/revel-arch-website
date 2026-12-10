@@ -28,9 +28,21 @@ describe.each(['en', 'ar'] as const)('review fixes (%s)', (lang) => {
 
 describe('Arabic project headings use Arabic punctuation', () => {
   it('joins title and location with an Arabic comma', () => {
-    const root = load('/ar/projects/sea-chalet/');
+    const root = load('/ar/projects/the-veil/');
     expect(root.querySelector('h1')!.text).toContain('، ');
     expect(root.querySelector('h1')!.text).not.toContain(', ');
     expect(root.querySelector('title')!.text).not.toContain(', ');
+  });
+});
+
+describe('fixed-ratio image frames', () => {
+  it('pass the page\'s scoped-style attribute through the placeholder wrapper, so crops apply', () => {
+    const root = load('/en/projects/the-veil/');
+    for (const sel of ['.hero', '.g-item']) {
+      const el = root.querySelector(sel)!;
+      expect(Object.keys(el.attributes).some((a) => a.startsWith('data-astro-cid-'))).toBe(true);
+    }
+    const media = load('/en/services/').querySelector('section[data-service] .media')!;
+    expect(Object.keys(media.attributes).some((a) => a.startsWith('data-astro-cid-'))).toBe(true);
   });
 });

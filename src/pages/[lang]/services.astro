@@ -52,7 +52,7 @@ const latest = new Date(Math.max(d.updated.getTime(), ...services.map((s) => s.d
       return (
         <section class="service" id={slugOf(s.id)} data-service>
           <div class="service-media">
-            <Ph as="div" when={s.data.placeholder} class="media">
+            <Ph as="div" when={s.data.imagePlaceholder ?? s.data.placeholder} class="media">
               <Picture src={s.data.image} alt={s.data.title} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 52rem) 40vw, 100vw" loading="lazy" />
             </Ph>
           </div>

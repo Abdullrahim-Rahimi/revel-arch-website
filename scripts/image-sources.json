@@ -1,0 +1,19 @@
+[
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/23.04/AI Post/1.png", "to": "src/assets/projects/the-veil/01-street.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/23.04/AI Post/5.png", "to": "src/assets/projects/the-veil/02-car-shades.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/23.04/AI Post/6.png", "to": "src/assets/projects/the-veil/03-entrance-screen.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/23.04/AI Post/3.png", "to": "src/assets/projects/the-veil/04-courtyard-pool.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/23.04/AI Post/2.png", "to": "src/assets/projects/the-veil/05-courtyard-from-above.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/23.04/AI Post/4.png", "to": "src/assets/projects/the-veil/06-living-stair.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/23.04/AI Post/8.png", "to": "src/assets/projects/the-veil/07-aerial.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/23.04/Warm Neutral Ground Floor Plan.png", "to": "src/assets/projects/the-veil/08-ground-floor-plan.jpg", "pad": "3:2", "background": "#faf7f3", "quality": 90 },
+
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/1.png", "to": "src/assets/projects/villa-horizon/01-corner.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/7.png", "to": "src/assets/projects/villa-horizon/02-front.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/8.png", "to": "src/assets/projects/villa-horizon/03-street.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/2.png", "to": "src/assets/projects/villa-horizon/04-aerial.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/3.png", "to": "src/assets/projects/villa-horizon/05-entrance-hall.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/4.png", "to": "src/assets/projects/villa-horizon/06-living-room.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/5.png", "to": "src/assets/projects/villa-horizon/07-dining.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/6.png", "to": "src/assets/projects/villa-horizon/08-bim-model.jpg", "pad": "3:2", "quality": 85 }
+]

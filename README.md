@@ -25,7 +25,7 @@ All copy lives in Markdown files, one file per language, with the **same file na
 ```
 src/content/
   pages/{en,ar}/      home, about, lead-architect, services, projects, contact
-  services/{en,ar}/   villas, chalets, commercial, interiors, supervision
+  services/{en,ar}/   villas (incl. chalets), towers, commercial (incl. commercial interiors), interiors, supervision
   projects/{en,ar}/   one file per project
 src/i18n/ui.ts        navigation, buttons and labels (both languages; a missing Arabic key fails the build)
 src/site.config.ts    phone, WhatsApp, email, address, hours, social links
@@ -34,7 +34,7 @@ src/assets/           images (placeholders in src/assets/placeholders/)
 
 ### Add a project
 
-1. Put the photos in `src/assets/projects/<slug>/` (JPG, at least 2500 px on the long side).
+1. Optimise the images first (see **Images** below): add each original to `scripts/image-sources.json` with `"to": "src/assets/projects/<slug>/NN-name.jpg"`, then run `node scripts/optimize-images.mjs`. Ask for originals of at least 2500 px on the long side.
 2. Create `src/content/projects/en/<slug>.md` and `src/content/projects/ar/<slug>.md`. Copy an existing project file and edit it. Fields: `title`, `description` (≤ 160 characters), `type` (`villa` | `chalet` | `commercial`), `location`, optional `plotArea`, `builtArea`, `floors`, `year`, `status`, `services`, `cover`, `coverAlt`, `gallery` (`src` + `alt`), `featured`, `isRender`, and optional `quote`.
 3. Set `placeholder: false` and update `updated:` to today.
 4. `npm run build && npm run test:dist`.
@@ -44,7 +44,7 @@ src/assets/           images (placeholders in src/assets/placeholders/)
 Placeholder content is marked in two ways:
 
 - Content files have `placeholder: true` in their frontmatter. Set it to `false` once the owner's text is in.
-- A page whose text is confirmed but whose image is still stock sets `imagePlaceholder: true` (pages collection only). Remove it once a real photo is in.
+- A page or service whose text is confirmed but whose image is still stock sets `imagePlaceholder: true` (pages and services collections). Remove it once a real photo is in.
 - Contact details are listed in `siteConfig.placeholders` (`src/site.config.ts`). Remove each field name once its real value is in.
 - Arabic copy counts as unreviewed until `siteConfig.arabicApproved` is set to `true`, after a native Arabic reader has approved it.
 
@@ -53,6 +53,8 @@ Placeholder content is marked in two ways:
 Bracketed tokens such as `[YEAR]` or `[NUMBER]` mark facts only the owner can supply. Never replace them with guesses.
 
 ### Images
+
+Never commit the owner's originals directly (renders arrive as 2–30 MB PNGs). `node scripts/optimize-images.mjs` reads `scripts/image-sources.json` and writes web-ready JPEGs into `src/assets/`: at most 2400 px on the long side, sRGB, metadata stripped, transparency flattened. Astro then generates the responsive AVIF/WebP sizes at build time. For floor plans and drawings, add `"pad": "3:2"` (and the drawing's paper colour as `"background"`) so the gallery shows the whole sheet instead of cropping it. The originals stay in `docs/reference/owner-assets/` (gitignored).
 
 `node scripts/make-placeholder-images.mjs` regenerates the placeholder images, and `node scripts/make-og.mjs` regenerates the default social-sharing image (`public/og-default.jpg`). Replace the logo recreation in `src/components/Logo.astro` with the owner's vector logo once it is supplied.
 

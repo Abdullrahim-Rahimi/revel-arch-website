@@ -1,23 +1,21 @@
 ---
-placeholder: true
-updated: "2026-11-14"
-title: "Interior design"
-description: "Interior design for villas and chalets in Kuwait, continuing the architecture inside: layouts, materials, lighting and joinery."
+placeholder: false
+imagePlaceholder: true
+updated: "2026-12-10"
+title: "Residential interior design"
+description: "Residential interior design in Kuwait that continues the architecture inside, delivered with 3D interior renders and detailed drawings."
 summary: "Interiors that continue the architecture: the same attention to how each room is used, carried through materials, light and detail."
-forWho: "Owners of a home designed by Revēl, or of an existing home, who want interiors that feel considered rather than decorated."
+forWho: "Families who want the inside of their home to feel considered rather than decorated, and to work as well as the architecture around it."
 deliverables:
-  - "Interior layouts and furniture planning"
-  - "Material and finish selections"
-  - "Lighting design"
-  - "Joinery and detail drawings"
-  - "3D interior visuals"
+  - "3D interior renders"
+  - "Detailed interior design drawings"
 faq:
-  - q: "Can you design the interiors for a house you did not design?"
-    a: "Yes. We can work on an existing home or a house designed by another office, starting with how the family uses each space today and what needs to change. [Owner to confirm.]"
+  - q: "What do you deliver for residential interiors?"
+    a: "Residential interior projects are delivered with 3D interior renders, so you can see each room before work begins, and detailed interior design drawings for the contractor to build from. The same coordination that guides our architecture applies inside, so finishes and details can be executed as designed."
   - q: "When should interior design start?"
-    a: "Ideally during the architectural design, so walls, openings, lighting and services are placed with the interiors in mind. Starting early avoids costly changes on site and gives a more coherent home."
+    a: "Ideally during the architectural design, so walls, openings, lighting and services are placed with the interiors in mind. Starting early avoids costly changes on site and gives a more coherent home, where the architecture and the interiors feel like one design."
 order: 4
 image: "../../../assets/placeholders/ph-06.jpg"
 ---
 
-The best interiors begin before the walls go up. [Owner to expand in 80–150 words.]
+The best interiors begin before the walls go up. We carry the architecture inside with the same attention to how each room is used from morning to night, so that light, privacy and movement work together in every space.

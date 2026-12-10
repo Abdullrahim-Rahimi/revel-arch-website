@@ -34,3 +34,15 @@ describe('Arabic project headings use Arabic punctuation', () => {
     expect(root.querySelector('title')!.text).not.toContain(', ');
   });
 });
+
+describe('fixed-ratio image frames', () => {
+  it('pass the page\'s scoped-style attribute through the placeholder wrapper, so crops apply', () => {
+    const root = load('/en/projects/the-veil/');
+    for (const sel of ['.hero', '.g-item']) {
+      const el = root.querySelector(sel)!;
+      expect(Object.keys(el.attributes).some((a) => a.startsWith('data-astro-cid-'))).toBe(true);
+    }
+    const media = load('/en/services/').querySelector('section[data-service] .media')!;
+    expect(Object.keys(media.attributes).some((a) => a.startsWith('data-astro-cid-'))).toBe(true);
+  });
+});

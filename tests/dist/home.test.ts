@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { load } from './helpers';
 
-const SERVICES = ['villas', 'chalets', 'commercial', 'interiors', 'supervision'];
+const SERVICES = ['villas', 'towers', 'commercial', 'interiors', 'supervision'];
 
 describe.each(['en', 'ar'] as const)('home /%s/', (lang) => {
   const root = load(`/${lang}/`);
@@ -11,9 +11,10 @@ describe.each(['en', 'ar'] as const)('home /%s/', (lang) => {
     expect(h1).toContain(lang === 'ar' ? 'عمارة تُصمَّم حول قاطنيها' : 'Architecture, shaped around its inhabitants');
   });
 
-  it('shows at least three featured projects linking to their pages', () => {
+  it('shows the featured projects (up to three) linking to their pages', () => {
     const cards = root.querySelectorAll('[data-project-card] a');
-    expect(cards.length).toBeGreaterThanOrEqual(3);
+    expect(cards.length).toBeGreaterThanOrEqual(2);
+    expect(cards.length).toBeLessThanOrEqual(3);
     for (const a of cards) expect(a.getAttribute('href')).toMatch(new RegExp(`^/${lang}/projects/[a-z0-9-]+/$`));
   });
 

@@ -12,7 +12,9 @@ const base = {
 const qa = z.object({ q: z.string(), a: z.string() });
 const answerSection = z.object({ question: z.string(), answer: z.string() });
 
-export const SERVICE_IDS = ['villas', 'chalets', 'commercial', 'interiors', 'supervision'] as const;
+// Round 2 (10 Dec 2026): chalets are folded into villas, towers added, interiors are residential
+// (commercial interiors sit under commercial), supervision is for Revēl's own projects only.
+export const SERVICE_IDS = ['villas', 'towers', 'commercial', 'interiors', 'supervision'] as const;
 
 const services = defineCollection({
   loader: glob({ pattern: '{en,ar}/*.md', base: './src/content/services' }),
@@ -25,6 +27,8 @@ const services = defineCollection({
       deliverables: z.array(z.string()).min(1),
       faq: z.array(qa).min(2).max(4),
       image: image(),
+      /** The image is stock while the text is confirmed. Defaults to `placeholder`. */
+      imagePlaceholder: z.boolean().optional(),
     }),
 });
 

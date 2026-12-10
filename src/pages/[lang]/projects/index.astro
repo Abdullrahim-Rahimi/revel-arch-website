@@ -14,7 +14,9 @@ const page = await getPage(lang, 'projects');
 const projects = await getProjects(lang);
 const d = page.data;
 const crumbs = [{ name: t(lang, 'nav.home'), path: '/' }, { name: t(lang, 'nav.projects'), path: '/projects/' }];
-const filters = ['all', 'villa', 'chalet', 'commercial'] as const;
+// Only offer filters for types that have projects; with a single type, filtering is pointless.
+const types = (['villa', 'chalet', 'commercial'] as const).filter((ty) => projects.some((p) => p.data.type === ty));
+const filters = types.length > 1 ? (['all', ...types] as const) : [];
 ---
 <BaseLayout lang={lang} title={d.title} description={d.description} path="/projects/" breadcrumbs={crumbs}>
   <div class="container page">
@@ -24,11 +26,13 @@ const filters = ['all', 'villa', 'chalet', 'commercial'] as const;
       {d.intro && <Ph as="p" class="lead" when={d.placeholder}>{d.intro}</Ph>}
     </header>
 
-    <div class="filters" role="group" aria-label={t(lang, 'projects.filter.label')}>
-      {filters.map((f, i) => (
-        <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{t(lang, `projects.filter.${f}`)}</button>
-      ))}
-    </div>
+    {filters.length > 0 && (
+      <div class="filters" role="group" aria-label={t(lang, 'projects.filter.label')}>
+        {filters.map((f, i) => (
+          <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{t(lang, `projects.filter.${f}`)}</button>
+        ))}
+      </div>
+    )}
 
     <div class="grid" data-project-grid>
       {projects.map((p, i) => (

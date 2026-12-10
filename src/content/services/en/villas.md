@@ -1,27 +1,28 @@
 ---
-placeholder: true
-updated: "2026-11-14"
-title: "Villa design"
-description: "Bespoke villa design in Kuwait, planned around how your family lives: layouts, facades, interiors and Municipality approval."
-summary: "Private homes designed from the inside out, around the routines, privacy and hospitality of the family who will live in them."
-forWho: "Owners planning a new family home on a private or government-allocated plot who want a design made for them, not adapted from someone else."
+placeholder: false
+imagePlaceholder: true
+updated: "2026-12-10"
+title: "Villa and chalet design"
+description: "Bespoke villa and chalet design in Kuwait, planned around how your family lives, with coordinated drawings and 3D renders."
+summary: "Private homes and chalets designed from the inside out, around the routines, privacy and hospitality of the family who will live in them."
+forWho: "Families planning a new home or a chalet, on a private or government-allocated plot, who want a design made for them, not adapted from someone else's."
 deliverables:
-  - "Brief and lifestyle workshop with the family"
-  - "Concept layouts and 3D design for review"
-  - "Full architectural drawing set"
-  - "Coordination of structural and MEP drawings"
-  - "Submission to Kuwait Municipality for the building permit"
+  - "Architectural plans"
+  - "Building elevations and sections"
+  - "3D isometric views"
+  - "Drainage plans"
+  - "3D facade and interior renders"
 faq:
-  - q: "What does a villa design project with Revēl include?"
-    a: "It covers everything from the first conversation to the building permit: understanding how your family lives, concept layouts and 3D visuals, the full architectural drawing set, coordination with structural and MEP engineers, and submission to Kuwait Municipality. Interiors and construction supervision can be added. [Owner to confirm scope.]"
+  - q: "What does villa design with Revēl include?"
+    a: "You receive a complete architectural set: plans, elevations and sections, 3D isometric views, drainage plans, and 3D renders of the facades and interiors. The drawings are coordinated in detail, so that if they are followed comprehensively, they translate directly into a building free of mistakes."
   - q: "How long does villa design take?"
-    a: "A typical villa moves from first meeting to permit-ready drawings in [NUMBER] to [NUMBER] weeks, depending on how quickly design decisions are made and the size of the house. We agree a schedule with you at the start and share progress at each stage. [Owner to confirm timings.]"
-  - q: "Can the design work to a specific budget?"
-    a: "Yes. We ask for your construction budget at the start and design to it, so the house you approve is one you can afford to build and finish. Where the brief and budget pull apart, we show you the choices early rather than after drawings are complete."
+    a: "Architectural design typically takes 6 to 12 months, from the first conversation to the complete drawing set. Within that range, the time depends mainly on the size of the house and on how quickly design decisions are made along the way."
+  - q: "Do you design chalets as well as villas?"
+    a: "Yes. Chalets and coastal homes are designed with the same approach as our villas: we start with how the family will use the house, at weekends and with guests, and shape the layout, privacy and views around it. Revēl has designed in coastal areas including Sabah Al-Ahmad Sea City (Khairan)."
 order: 1
 image: "../../../assets/placeholders/ph-01.jpg"
 ---
 
-A villa is the most personal building most families will ever commission. We start by listening: who lives in the house, how they gather, where guests are received, what needs privacy and what should open to light and air. The plan, the sections and the facade follow from those answers.
+A villa is the most personal building most families will ever commission. We start by listening: who lives in the house, how they gather, where guests are received, what needs privacy and what should open to light and air. The plans, sections and facades follow from those answers.
 
-[Owner to expand: what makes a Revēl villa different, in 80–150 words.]
+Chalets follow the same discipline. Rather than relying on generic layouts or passing trends, we design each home around how its owners live, gather, host, work and rest, and deliver drawings coordinated so the house can be built as designed.

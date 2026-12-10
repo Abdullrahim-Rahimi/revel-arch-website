@@ -1,7 +1,7 @@
 ---
 placeholder: false
 imagePlaceholder: true
-updated: "2026-11-19"
+updated: "2026-12-10"
 title: "About Revēl"
 heading: "About Revēl Architecture"
 description: "Revēl Architecture, founded in Kuwait in 2020, designs villas, chalets, commercial buildings and interiors shaped around how people live and work."
@@ -19,6 +19,8 @@ sections:
     answer: "Revēl has designed projects across Kuwait, including Al-Mutlaa, South Abdullah Al-Mubarak, Sabah Al-Ahmad Sea City (Khairan), Sabah Al-Salem, Bayan, Rumaithiya, South Surra, Abu Fatira, Al-Qusour, Jaber Al-Ahmad, Egaila, Sharq, Hawalli, Shuwaikh, Wafra Residential Area and Al-Fintas."
   - question: "Where is Revēl heading?"
     answer: "Over the next few years, Revēl is focused on bespoke private villas, coastal chalets, mid-sized commercial buildings, and comprehensive residential and commercial interior design across Kuwait. We are particularly keen to work with homeowners in Kuwait's new residential districts, such as South Sabah Al-Ahmad and South Saad Al-Abdullah, from the earliest planning stages, and we aim to take on projects abroad. Alongside this, we keep refining our technical workflow and BIM coordination, so clients benefit from realistic design visualisation, tighter engineering integration and smoother construction."
+  - question: "Has Revēl appeared in the media?"
+    answer: "Yes. Husain Almousawi, founder and principal architect of Revēl Architecture, appeared as a guest on the Kuwaiti television programme Layali Al-Kuwait, broadcast on Sunday 22 November 2026."
 principles:
   - title: "Shaped around inhabitants"
     text: "Architecture that is shaped around the people who use it, never around common formulas."

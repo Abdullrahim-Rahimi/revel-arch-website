@@ -28,7 +28,7 @@ describe.each(['en', 'ar'] as const)('review fixes (%s)', (lang) => {
 
 describe('Arabic project headings use Arabic punctuation', () => {
   it('joins title and location with an Arabic comma', () => {
-    const root = load('/ar/projects/sea-chalet/');
+    const root = load('/ar/projects/the-veil/');
     expect(root.querySelector('h1')!.text).toContain('، ');
     expect(root.querySelector('h1')!.text).not.toContain(', ');
     expect(root.querySelector('title')!.text).not.toContain(', ');

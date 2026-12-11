@@ -53,6 +53,12 @@ describe.each(['en', 'ar'] as const)('page shell /%s/', (lang) => {
     expect(html.getAttribute('data-env')).toBe('preview');
   });
 
+  it('marks the preview build as "Preview"; CSS adds "Placeholder" only on pages that still have one', () => {
+    const badge = root.querySelector('.ph-badge')!;
+    expect(badge.text.trim()).toBe(lang === 'en' ? 'Preview' : 'معاينة');
+    expect(badge.getAttribute('data-ph')).toBe(lang === 'en' ? 'Placeholder' : 'محتوى مؤقت');
+  });
+
   it('has a skip link to main content', () => {
     const skip = root.querySelector('a.skip-link');
     expect(skip?.getAttribute('href')).toBe('#main');

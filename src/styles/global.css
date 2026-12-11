@@ -302,6 +302,8 @@ html[data-env='preview'] .ph-badge {
   pointer-events: none;
 }
 html:not([data-env='preview']) .ph-badge { display: none; }
+/* "· Placeholder" only on pages that still show an outlined placeholder. */
+html[data-env='preview']:has(main [data-placeholder]) .ph-badge::after { content: ' · ' attr(data-ph); }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {

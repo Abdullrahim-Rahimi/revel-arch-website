@@ -50,6 +50,6 @@ const allLd: object[] = [
     </main>
     <Footer lang={lang} />
     <WhatsAppButton lang={lang} variant="sticky" />
-    {siteConfig.deployEnv === 'preview' && <span class="ph-badge" aria-hidden="true">Preview · {t(lang, 'placeholder.badge')}</span>}
+    {siteConfig.deployEnv === 'preview' && <span class="ph-badge" aria-hidden="true" data-ph={t(lang, 'placeholder.badge')}>{t(lang, 'placeholder.preview')}</span>}
   </body>
 </html>

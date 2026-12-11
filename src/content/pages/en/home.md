@@ -1,7 +1,6 @@
 ---
 placeholder: false
-imagePlaceholder: true
-updated: "2026-11-19"
+updated: "2026-12-11"
 title: "Architecture, shaped around its inhabitants"
 heading: "Architecture, shaped around its inhabitants."
 description: "Revēl Architecture designs residential villas, chalets and commercial spaces in Kuwait, each shaped around how its owners live and work."
@@ -14,6 +13,6 @@ principles:
   - title: "Drawings built for execution"
     text: "Highly coordinated drawings, delivered so the building can be executed without mistakes."
 pullQuote: "Architecture should be shaped around the life of its inhabitants."
-image: "../../../assets/placeholders/ph-02.jpg"
-imageAlt: "Placeholder image: contemporary villa at dusk"
+image: "../../../assets/projects/villa-horizon/01-corner.jpg"
+imageAlt: "Render of Villa Horizon in Al-Qusour from the street corner: stacked horizontal volumes, recessed glazing and palm-planted gardens"
 ---

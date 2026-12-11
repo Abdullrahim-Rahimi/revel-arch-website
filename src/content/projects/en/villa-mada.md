@@ -30,7 +30,6 @@ story:
         alt: "Render of a bright white living room with a television wall, curved sofas and an arched window"
   - text: "Building Information Modelling (BIM) supported coordination across the architectural, structural, HVAC, electrical and drainage systems. Early clash detection helped resolve conflicts before construction, reducing the risk of rework on site and preserving the design intent."
 order: 5
-isRender: true
 ---
 
 Villa Mada brings the feel of a holiday home to a residential neighbourhood. From the street, smooth white walls and rounded corners give the villa a quiet presence. Its most open space sits at the centre of the plan, where a pool courtyard brings an unexpectedly generous amount of daylight into a compact home.

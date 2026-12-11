@@ -48,7 +48,6 @@ model:
     label: "Complete villa"
 featured: true
 order: 2
-isRender: true
 ---
 
 Villa Horizon is a contemporary villa designed for two brothers and their families, who wish to remain closely connected while keeping their own privacy and independence. The architectural concept reflects the bond of brotherhood: a home where two families can grow together without compromising their personal lifestyles.

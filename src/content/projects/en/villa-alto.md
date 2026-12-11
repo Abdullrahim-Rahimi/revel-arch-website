@@ -46,7 +46,6 @@ story:
       - src: "../../../assets/projects/villa-alto/12-plan-bedrooms.jpg"
         alt: "Floor plan detail: a bedroom suite beside the stair"
 order: 4
-isRender: true
 ---
 
 Villa ALTO explores the possibilities of contemporary residential architecture through an understanding of everyday life. Guided by the relationship between space, movement and human interaction, the design creates an environment where architectural expression and practical needs complement one another.

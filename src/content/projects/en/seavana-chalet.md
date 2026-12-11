@@ -43,7 +43,6 @@ story:
         alt: "Render of the side of the chalet: a dark-clad entrance block, a long strip window above and planting along the street"
 featured: true
 order: 3
-isRender: true
 ---
 
 Seavana is a contemporary seaside chalet designed for a family who wanted a retreat where weekends become a chance to reconnect, unwind and create lasting memories. The concept grew from the family's cheerful character and the complete trust they placed in the architects, which gave them the creative freedom to translate the family's way of life into a distinctive architectural experience.

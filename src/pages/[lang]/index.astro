@@ -47,7 +47,7 @@ const d = home.data;
       <div class="grid-3">
         {projects.map((p) => (
           <Ph as="div" when={p.data.placeholder}>
-            <ProjectCard lang={lang} slug={slugOf(p.id)} title={p.data.title} type={p.data.type} location={p.data.location} cover={p.data.cover} coverAlt={p.data.coverAlt} isRender={p.data.isRender} />
+            <ProjectCard lang={lang} slug={slugOf(p.id)} title={p.data.title} type={p.data.type} location={p.data.location} cover={p.data.cover} coverAlt={p.data.coverAlt} />
           </Ph>
         ))}
       </div>

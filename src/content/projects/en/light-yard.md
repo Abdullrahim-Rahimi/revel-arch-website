@@ -36,7 +36,6 @@ story:
         alt: "Render of the open-air courtyard: a curved stair, planted beds, outdoor seating and bougainvillea"
   - text: "Building Information Modelling (BIM) supported coordination across the architectural, structural, HVAC, electrical and drainage systems. Early clash detection helped resolve conflicts before construction, reducing the risk of rework on site and preserving the design intent."
 order: 6
-isRender: true
 ---
 
 At Light Yard V.2, the arches of the street facade hint at what lies inside. The same form reappears in the entrance hall, where a full-height arched window frames the courtyard tree and offers a first glimpse of the garden. Set within the villa and screened from the street, the open-air courtyard brings daylight and views of greenery to both levels. This balance of openness and privacy extends to the layout, with reception and dining rooms for gatherings and private living spaces set apart for everyday use.

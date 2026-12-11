@@ -31,7 +31,6 @@ gallery:
     alt: "Ground floor furniture layout, detail of the villa plan"
 featured: true
 order: 1
-isRender: true
 ---
 
 The Veil is a contemporary villa in Al-Mutlaa, designed for a young family who love to host. The home is shaped by three ideas: privacy, open living and connected spaces. It opens up to family life inside while staying discreetly veiled from the street.

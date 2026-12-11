@@ -53,22 +53,12 @@ describe('project language switch', () => {
   });
 });
 
-describe.each(['en', 'ar'] as const)('render labelling in %s', (lang) => {
-  it('labels renders on the card and on the project page', () => {
-    const cards = load(`/${lang}/projects/`).querySelectorAll('[data-project-card]');
-    for (const card of cards) {
-      const href = card.querySelector('a')!.getAttribute('href')!;
-      const tagged = card.querySelector('.tag') !== null;
-      expect(load(href).querySelector('[data-render-note]') !== null).toBe(tagged);
-    }
-    // Every project so far is shown with renders.
-    for (const slug of SLUGS) expect(load(`/${lang}/projects/${slug}/`).querySelector('[data-render-note]')).not.toBeNull();
-  });
-  it('does not call a built project unbuilt', () => {
-    const note = (slug: string) => load(`/${lang}/projects/${slug}/`).querySelector('[data-render-note]')!.text;
-    const notYetBuilt = lang === 'en' ? /not yet built/ : /لم يُنفَّذ بعد/;
-    expect(note('villa-alto')).not.toMatch(notYetBuilt); // construction completed in 2023
-    expect(note('villa-mada')).toMatch(notYetBuilt);
+// Decided 11 Dec 2026: renders are shown without a "Render" tag or note (the owner never asked for one).
+describe.each(['en', 'ar'] as const)('no render labels in %s', (lang) => {
+  it('shows no render tag on cards and no render note on project pages', () => {
+    for (const page of [`/${lang}/`, `/${lang}/projects/`]) expect(load(page).querySelectorAll('[data-project-card] .tag')).toHaveLength(0);
+    for (const slug of SLUGS) expect(load(`/${lang}/projects/${slug}/`).querySelector('[data-render-note]')).toBeNull();
+    expect(load(`/${lang}/projects/`).querySelector('main')!.text).not.toMatch(lang === 'en' ? /labelled|renders/i : /تصوّرات/);
   });
 });
 

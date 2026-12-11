@@ -72,7 +72,6 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       order: z.number().default(0),
       quote: z.object({ text: z.string(), by: z.string() }).optional(),
-      isRender: z.boolean().default(false),
     }),
 });
 

@@ -41,6 +41,13 @@ story:
         alt: "Render looking up at a balcony with a black metal railing and white vertical fins"
       - src: "../../../assets/projects/seavana-chalet/09-side-entrance.jpg"
         alt: "Render of the side of the chalet: a dark-clad entrance block, a long strip window above and planting along the street"
+video:
+  src: "/videos/seavana-chalet-reel.mp4"
+  poster: "../../../assets/projects/seavana-chalet/video-poster.jpg"
+  width: 720
+  height: 1280
+  duration: 21.4
+  description: "A short film of the chalet: a kayak on the shore, the facade, the chalet seen from the beach, the pool and an aerial view of the coast. It ends with the Revēl logo and two lines in Arabic: “Design your life’s experience” and “Book your consultation now”."
 featured: true
 order: 3
 ---

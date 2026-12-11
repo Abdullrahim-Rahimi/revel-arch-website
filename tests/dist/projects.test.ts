@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { load, ldOf } from './helpers';
+import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { load, ldOf, DIST } from './helpers';
 
 const SLUGS = ['the-veil', 'villa-horizon', 'seavana-chalet', 'villa-alto', 'villa-mada', 'light-yard'];
 
@@ -121,5 +123,37 @@ describe.each(['en', 'ar'] as const)('floor-by-floor model slider in %s', (lang)
   it('appears only on projects that supply a model', () => {
     for (const slug of SLUGS.filter((s) => s !== 'villa-horizon'))
       expect(load(`/${lang}/projects/${slug}/`).querySelector('[data-model-slider]')).toBeNull();
+  });
+});
+
+// The owner's chalet reel, on the Seavana page.
+describe.each(['en', 'ar'] as const)('project video in %s', (lang) => {
+  const root = load(`/${lang}/projects/seavana-chalet/`);
+  const video = root.querySelector('[data-project-video] video')!;
+  it('loads nothing until the visitor presses play', () => {
+    expect(video).not.toBeNull();
+    for (const a of ['controls', 'playsinline']) expect(video.hasAttribute(a)).toBe(true);
+    expect(video.hasAttribute('autoplay')).toBe(false);
+    expect(video.getAttribute('preload')).toBe('none');
+    expect(video.getAttribute('poster')).toMatch(/^\/_astro\/video-poster\..+\.webp$/);
+  });
+  it('serves the web version of the film, not the original', () => {
+    const source = video.querySelector('source')!;
+    expect(source.getAttribute('type')).toBe('video/mp4');
+    const file = join(DIST, source.getAttribute('src')!);
+    expect(existsSync(file)).toBe(true);
+    expect(statSync(file).size).toBeLessThan(8e6); // the original is 39 MB
+  });
+  it('describes the film in text and to search engines', () => {
+    expect(video.getAttribute('aria-describedby')).toBe('film-description');
+    expect(root.querySelector('#film-description')!.text.length).toBeGreaterThan(60);
+    const v = ldOf(root).find((x) => x['@type'] === 'VideoObject');
+    expect(v.contentUrl).toBe('https://rvl.design/videos/seavana-chalet-reel.mp4');
+    expect(v.duration).toBe('PT21S');
+    expect(v.thumbnailUrl[0]).toMatch(/^https:\/\/rvl\.design\/_astro\/video-poster\..+\.jpe?g$/);
+  });
+  it('appears only on projects with a film', () => {
+    for (const slug of SLUGS.filter((s) => s !== 'seavana-chalet'))
+      expect(load(`/${lang}/projects/${slug}/`).querySelector('[data-project-video]')).toBeNull();
   });
 });

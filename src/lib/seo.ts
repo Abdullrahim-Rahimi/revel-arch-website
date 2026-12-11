@@ -111,3 +111,28 @@ export function projectLd(p: {
     ...(p.year ? { dateCreated: String(p.year) } : {}),
   };
 }
+
+/** A project film, so search engines can list it as a video of the project. */
+export function videoLd(v: {
+  name: string;
+  description: string;
+  contentUrl: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  /** Seconds. */
+  duration: number;
+  lang?: Lang;
+}): Record<string, any> {
+  return {
+    '@context': CTX,
+    '@type': 'VideoObject',
+    name: v.name,
+    description: v.description,
+    contentUrl: v.contentUrl,
+    thumbnailUrl: [v.thumbnailUrl],
+    uploadDate: v.uploadDate,
+    duration: `PT${Math.round(v.duration)}S`,
+    ...(v.lang ? { inLanguage: v.lang } : {}),
+    creator: { '@id': ORG_ID },
+  };
+}

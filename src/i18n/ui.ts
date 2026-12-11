@@ -75,6 +75,7 @@ export const ui = {
     'notFound.body': 'The page you are looking for does not exist or has moved.',
     'notFound.home': 'Go to the home page',
     'root.choose': 'Choose your language',
+    'placeholder.preview': 'Preview',
     'placeholder.badge': 'Placeholder',
   },
   ar: {
@@ -152,6 +153,7 @@ export const ui = {
     'notFound.body': 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',
     'notFound.home': 'العودة إلى الصفحة الرئيسية',
     'root.choose': 'اختر اللغة',
+    'placeholder.preview': 'معاينة',
     'placeholder.badge': 'محتوى مؤقت',
   },
 } as const;

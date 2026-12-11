@@ -163,3 +163,27 @@ describe('round 2: press', () => {
     expect(load('/ar/about/').querySelector('main')!.text).toContain('ليالي الكويت');
   });
 });
+
+// 11 Dec 2026: the owner's renders replace stand-in images wherever a matching project exists.
+describe.each(['en', 'ar'] as const)('renders instead of stand-in images in %s', (lang) => {
+  const name = (img: { getAttribute(n: string): string | undefined } | null) => img!.getAttribute('src')!.split('/').pop()!.split('.')[0];
+  it('shows Villa Horizon on the home page', () => {
+    const hero = load(`/${lang}/`).querySelector('.hero-media')!;
+    expect(hero.getAttribute('data-placeholder')).toBeUndefined();
+    expect(name(hero.querySelector('img'))).toBe('01-corner');
+  });
+  it('shows project renders for villas, interiors and supervision, with real descriptions', () => {
+    const root = load(`/${lang}/services/`);
+    for (const [id, file] of [['villas', '01-street'], ['interiors', '04-living-room'], ['supervision', '02-front']]) {
+      const media = root.querySelector(`#${id} .media`)!;
+      expect(media.getAttribute('data-placeholder')).toBeUndefined();
+      const img = media.querySelector('img')!;
+      expect(name(img)).toBe(file);
+      expect(img.getAttribute('alt')!.length).toBeGreaterThan(40);
+    }
+  });
+  it('keeps stand-ins for towers and commercial, which have no matching project yet', () => {
+    const root = load(`/${lang}/services/`);
+    for (const id of ['towers', 'commercial']) expect(root.querySelector(`#${id} .media`)!.getAttribute('data-placeholder')).toBe('content');
+  });
+});

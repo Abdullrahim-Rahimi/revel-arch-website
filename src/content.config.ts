@@ -43,11 +43,26 @@ const projects = defineCollection({
       builtArea: z.number().optional(),
       floors: z.string().optional(),
       year: z.number().optional(),
-      status: z.enum(['completed', 'under-construction', 'concept']),
+      /** `designed`: the design is finished, construction has not started. */
+      status: z.enum(['completed', 'under-construction', 'designed', 'concept']),
       services: z.array(z.enum(SERVICE_IDS)),
       cover: image(),
       coverAlt: z.string(),
       gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      /**
+       * The owner's story, paragraph by paragraph, each with the one or two images it describes
+       * (the "IMAGE 3 & 4" notes in the questionnaire). The Markdown body is the opening paragraph.
+       */
+      story: z
+        .array(
+          z
+            .object({
+              text: z.string().optional(),
+              images: z.array(z.object({ src: image(), alt: z.string() })).max(2).default([]),
+            })
+            .refine((c) => c.text || c.images.length > 0, 'a story chapter needs text or images'),
+        )
+        .default([]),
       featured: z.boolean().default(false),
       order: z.number().default(0),
       quote: z.object({ text: z.string(), by: z.string() }).optional(),

@@ -32,7 +32,10 @@ const next = list[(idx + 1) % list.length];
 const path = `/projects/${slug}/`;
 const canonical = new URL(localizedPath(lang, path), siteConfig.url).href;
 const absImg = async (src: ImageMetadata) => new URL((await getImage({ src, format: 'jpeg', width: 1600 })).src, siteConfig.url).href;
-const images = [await absImg(d.cover), ...(await Promise.all(d.gallery.map((g) => absImg(g.src))))];
+const storyImages = d.story.flatMap((c) => c.images);
+const images = [await absImg(d.cover), ...(await Promise.all([...storyImages, ...d.gallery].map((g) => absImg(g.src))))];
+/** Each image in a row grows in proportion to its width/height ratio, so a pair shares one height and nothing is cropped. */
+const ratio = (img: ImageMetadata) => +(img.width / img.height).toFixed(4);
 const sep = lang === 'ar' ? '، ' : ', ';
 const heading = `${d.title}${sep}${d.location}`;
 const crumbs = [
@@ -55,7 +58,7 @@ const num = (n: number) => new Intl.NumberFormat(lang === 'ar' ? 'ar-KW-u-nu-lat
     <Ph as="div" when={d.placeholder} class="hero">
       <Picture src={d.cover} alt={d.coverAlt} formats={['avif', 'webp']} widths={[640, 1200, 1800, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
     </Ph>
-    {d.isRender && <p class="render-note" data-render-note>{t(lang, 'projects.renderNote')}</p>}
+    {d.isRender && <p class="render-note" data-render-note>{t(lang, d.status === 'completed' ? 'projects.renderNoteBuilt' : 'projects.renderNote')}</p>}
 
     <div class="body">
       <dl class="facts" aria-label={t(lang, 'projects.facts.title')}>
@@ -72,6 +75,29 @@ const num = (n: number) => new Intl.NumberFormat(lang === 'ar' ? 'ar-KW-u-nu-lat
       </dl>
       <Ph as="div" when={d.placeholder} class="story"><Content /></Ph>
     </div>
+
+    {d.story.length > 0 && (
+      <div class="chapters">
+        {d.story.map((c) => {
+          const total = c.images.reduce((n, img) => n + ratio(img.src), 0);
+          const single = c.images.length === 1;
+          return (
+            <section class="chapter">
+              {c.text && <p>{c.text}</p>}
+              {c.images.length > 0 && (
+                <div class:list={['frames', { portrait: single && ratio(c.images[0].src) < 1 }]}>
+                  {c.images.map((img) => (
+                    <div class="frame" style={`--r: ${ratio(img.src)}`}>
+                      <Picture src={img.src} alt={img.alt} formats={['avif', 'webp']} widths={[640, 1200, 1800, 2400]} sizes={`(min-width: 52rem) ${Math.ceil((100 * ratio(img.src)) / total)}vw, 100vw`} loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    )}
 
     {d.quote && (
       <blockquote class="quote"><p>“{d.quote.text}”</p><footer>— {d.quote.by}</footer></blockquote>
@@ -112,6 +138,24 @@ const num = (n: number) => new Intl.NumberFormat(lang === 'ar' ? 'ar-KW-u-nu-lat
   .facts div { display: grid; gap: 0.15rem; padding-block-end: var(--space-s); border-block-end: 1px solid var(--line); }
   .facts dt { font-size: var(--step--1); color: var(--muted); }
   .facts dd { margin: 0; }
+  /* Story: text in the body text column; images full width (a portrait single sits in the text column). */
+  .chapters { display: grid; gap: var(--space-xl); padding-block-end: var(--space-l); }
+  .chapter { display: grid; gap: var(--space-m); }
+  .chapter p { margin: 0; }
+  .frames { display: flex; flex-direction: column; gap: var(--space-m); }
+  .frame { aspect-ratio: var(--r); overflow: hidden; background: var(--surface); }
+  .frame :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .frames.portrait .frame { inline-size: min(100%, calc(85svh * var(--r))); }
+  @media (min-width: 40rem) {
+    .frames { flex-direction: row; }
+    .frame { flex: var(--r) 1 0%; min-inline-size: 0; }
+    .frames.portrait .frame { flex: none; }
+  }
+  @media (min-width: 52rem) {
+    .chapter { grid-template-columns: 1fr 2fr; column-gap: var(--space-l); }
+    .chapter > * { grid-column: 1 / -1; }
+    .chapter > p, .chapter > .frames.portrait { grid-column: 2; }
+  }
   .quote { margin: 0 0 var(--space-l); padding-inline-start: var(--space-m); border-inline-start: 2px solid var(--accent); font-size: var(--step-1); }
   .gallery { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
   .g-item { aspect-ratio: 3 / 2; overflow: hidden; }

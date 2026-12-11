@@ -35,7 +35,8 @@ src/assets/           images (placeholders in src/assets/placeholders/)
 ### Add a project
 
 1. Optimise the images first (see **Images** below): add each original to `scripts/image-sources.json` with `"to": "src/assets/projects/<slug>/NN-name.jpg"`, then run `node scripts/optimize-images.mjs`. Ask for originals of at least 2500 px on the long side.
-2. Create `src/content/projects/en/<slug>.md` and `src/content/projects/ar/<slug>.md`. Copy an existing project file and edit it. Fields: `title`, `description` (≤ 160 characters), `type` (`villa` | `chalet` | `commercial`), `location`, optional `plotArea`, `builtArea`, `floors`, `year`, `status`, `services`, `cover`, `coverAlt`, `gallery` (`src` + `alt`), `featured`, `isRender`, and optional `quote`.
+2. Create `src/content/projects/en/<slug>.md` and `src/content/projects/ar/<slug>.md`. Copy an existing project file and edit it. Fields: `title`, `description` (≤ 160 characters), `type` (`villa` | `chalet` | `commercial`), `location`, optional `plotArea`, `builtArea`, `floors`, `year`, `status` (`completed` | `under-construction` | `designed` | `concept`), `services`, `cover`, `coverAlt`, `gallery` (`src` + `alt`), `featured`, `isRender`, and optional `quote`.
+   - When the owner says which images go with which paragraph ("IMAGE 3 & 4"), use `story` instead of `gallery`. The Markdown body is the opening paragraph; each `story` item is the next paragraph (`text`, optional) followed by its one or two `images` (`src` + `alt`). Pairs are shown side by side at one height, uncropped. See `seavana-chalet.md`.
 3. Set `placeholder: false` and update `updated:` to today.
 4. `npm run build && npm run test:dist`.
 

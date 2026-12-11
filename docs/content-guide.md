@@ -26,7 +26,7 @@ The owner questionnaire (`Revel_Website_Content_Questionnaire.docx`, Jira PD-748
 | 3.4 Process | `pages/*/services.md` → `process` |
 | 3.5 Prices | `services/*/<id>.md` → body or a new FAQ entry |
 | 3.6 Client FAQ answers | `services/*/<id>.md` → `faq` (40–60 words each) |
-| 4.x Projects | `src/content/projects/{en,ar}/<slug>.md` (see README → Add a project). Round 2: `the-veil` (folder 23.04) and `villa-horizon` (folder 24.06); the sample projects are gone |
+| 4.x Projects | `src/content/projects/{en,ar}/<slug>.md` (see README → Add a project). Round 2: `the-veil` (folder 23.04), `villa-horizon` (24.06), `seavana-chalet` (25.04), `villa-alto` (23.01, images from `10-12-2026/`), `villa-mada` (24.01) and `light-yard` (22.01, images from `Edited/`); the sample projects are gone. The owner's "IMAGE n" notes became each project's `story` |
 | 5.1–5.5 Contact details | `src/site.config.ts` → `whatsapp`, `phone`, `email`, `address`, `geo`, `mapsUrl`, `hours`; then remove each from `placeholders`. Hours text is generated from `hours` by `src/lib/hours.ts` |
 | 5.6 Social links | `src/site.config.ts` → `instagram`, `sameAs` |
 | 5.7 WhatsApp message | `src/i18n/ui.ts` → `whatsapp.prefill` |

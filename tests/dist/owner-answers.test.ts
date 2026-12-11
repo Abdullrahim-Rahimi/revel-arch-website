@@ -91,12 +91,13 @@ describe('brand colour', () => {
   });
 });
 
-// Round 2 answers (10 Dec 2026): two real projects, the revised service list, the TV appearance.
+// Round 2 answers (10 Dec 2026): six real projects, the revised service list, the TV appearance.
+const REAL = ['the-veil', 'villa-horizon', 'seavana-chalet', 'villa-alto', 'villa-mada', 'light-yard'];
 describe('round 2: projects', () => {
-  it('replaces the sample projects with the two real ones', () => {
+  it('replaces the sample projects with the six real ones', () => {
     for (const lang of ['en', 'ar']) {
       const hrefs = load(`/${lang}/projects/`).querySelectorAll('[data-project-card] a').map((a) => a.getAttribute('href'));
-      expect(hrefs.sort()).toEqual([`/${lang}/projects/the-veil/`, `/${lang}/projects/villa-horizon/`]);
+      expect(hrefs.sort()).toEqual(REAL.map((s) => `/${lang}/projects/${s}/`).sort());
       for (const old of ['courtyard-villa', 'family-villa', 'sea-chalet', 'mixed-use-building'])
         expect(() => readRaw(`/${lang}/projects/${old}/`)).toThrow();
     }
@@ -111,9 +112,25 @@ describe('round 2: projects', () => {
     expect(horizon).toContain('Al-Qusour');
     expect(horizon).toMatch(/960\s*m²/);
     expect(horizon).toContain('2024');
+    const seavana = load('/en/projects/seavana-chalet/').querySelector('main')!.text;
+    expect(seavana).toContain('Sabah Al-Ahmad Sea City');
+    expect(seavana).toMatch(/610\s*m²/);
+    expect(seavana).toMatch(/1,250\s*m²/);
+    const alto = load('/en/projects/villa-alto/').querySelector('main')!.text;
+    expect(alto).toContain('South Abdullah Al-Mubarak');
+    expect(alto).toMatch(/720\s*m²/);
+    expect(alto).toContain('Completed');
+    const mada = load('/en/projects/villa-mada/').querySelector('main')!.text;
+    expect(mada).toMatch(/712\s*m²/);
+    expect(mada).toContain('Ground + 2 floors');
+    const lightYard = load('/en/projects/light-yard/').querySelector('main')!.text;
+    expect(lightYard).toMatch(/780\s*m²/);
+    expect(lightYard).toContain('Basement + ground + 2 floors');
+    expect(lightYard).toContain('Design completed');
+    expect(load('/ar/projects/light-yard/').querySelector('main')!.text).toContain('اكتمل التصميم');
   });
   it.each(['en', 'ar'])('project pages in %s carry no placeholders of their own', (lang) => {
-    for (const slug of ['the-veil', 'villa-horizon']) {
+    for (const slug of REAL) {
       const main = load(`/${lang}/projects/${slug}/`).querySelector('main')!;
       const own = main.querySelectorAll('[data-placeholder]').filter((e) => e.getAttribute('data-placeholder') !== 'arabic-unreviewed');
       expect(own).toHaveLength(0);

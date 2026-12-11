@@ -15,5 +15,40 @@
   { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/3.png", "to": "src/assets/projects/villa-horizon/05-entrance-hall.jpg" },
   { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/4.png", "to": "src/assets/projects/villa-horizon/06-living-room.jpg" },
   { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/5.png", "to": "src/assets/projects/villa-horizon/07-dining.jpg" },
-  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/6.png", "to": "src/assets/projects/villa-horizon/08-bim-model.jpg", "pad": "3:2", "quality": 85 }
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/6.png", "to": "src/assets/projects/villa-horizon/08-bim-model.jpg", "pad": "3:2", "quality": 85 },
+
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/1.png", "to": "src/assets/projects/seavana-chalet/01-street-corner.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/2.png", "to": "src/assets/projects/seavana-chalet/02-front.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/3.png", "to": "src/assets/projects/seavana-chalet/03-pool.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/4.png", "to": "src/assets/projects/seavana-chalet/04-living-room.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/5.png", "to": "src/assets/projects/seavana-chalet/05-kitchen-dining.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/6.png", "to": "src/assets/projects/seavana-chalet/06-dining.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/7.png", "to": "src/assets/projects/seavana-chalet/07-family-room.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/8.png", "to": "src/assets/projects/seavana-chalet/08-balcony.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/9.png", "to": "src/assets/projects/seavana-chalet/09-side-entrance.jpg" },
+
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/1.png", "to": "src/assets/projects/villa-alto/01-street.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/2.png", "to": "src/assets/projects/villa-alto/02-carport.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/3.png", "to": "src/assets/projects/villa-alto/03-facade.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/5.png", "to": "src/assets/projects/villa-alto/05-reception.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/6.png", "to": "src/assets/projects/villa-alto/06-reception-entrance.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/7.png", "to": "src/assets/projects/villa-alto/07-dining.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/8.png", "to": "src/assets/projects/villa-alto/08-detail-table.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/9.png", "to": "src/assets/projects/villa-alto/09-detail-sofa.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/10.png", "to": "src/assets/projects/villa-alto/10-barbecue-terrace.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/11.png", "to": "src/assets/projects/villa-alto/11-plan-living.jpg", "quality": 90},
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/23.01/10-12-2026/12.png", "to": "src/assets/projects/villa-alto/12-plan-bedrooms.jpg", "quality": 90},
+
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/24.01/1.png", "to": "src/assets/projects/villa-mada/01-street.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/24.01/2.png", "to": "src/assets/projects/villa-mada/02-entrance-arch.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/24.01/4-1.png", "to": "src/assets/projects/villa-mada/03-passage.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/24.01/3.png", "to": "src/assets/projects/villa-mada/04-pool-courtyard.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/24.01/4-2.png", "to": "src/assets/projects/villa-mada/05-living-room.jpg" },
+
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/22.01/Edited/1-2.png", "to": "src/assets/projects/light-yard/01-street.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/22.01/Edited/1.png", "to": "src/assets/projects/light-yard/02-entrance.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/22.01/Edited/2 .png", "to": "src/assets/projects/light-yard/03-carport-door.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/22.01/Edited/3.png", "to": "src/assets/projects/light-yard/04-hall.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/22.01/Edited/4.png", "to": "src/assets/projects/light-yard/05-living-room.jpg" },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Fatemah/22.01/Edited/5.png", "to": "src/assets/projects/light-yard/06-courtyard.jpg" }
 ]

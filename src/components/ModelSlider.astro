@@ -1,0 +1,89 @@
+---
+// Floor-by-floor view of a BIM model: one aligned image per level, switched with a range slider.
+// Without JavaScript the complete model (the last step) is shown and the slider stays hidden.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { t, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Ordered bottom to top; the last step is the complete model. All images must share one size and framing. */
+  steps: { src: ImageMetadata; alt: string; label: string }[];
+}
+const { lang, steps } = Astro.props;
+const last = steps.length - 1;
+const id = 'model-slider';
+const ratio = steps[0].src.width / steps[0].src.height;
+---
+<section class="model" data-model-slider aria-labelledby={`${id}-title`}>
+  <div class="intro">
+    <h2 id={`${id}-title`}>{t(lang, 'projects.model.title')}</h2>
+    <p class="hint">{t(lang, 'projects.model.hint')}</p>
+  </div>
+  <div class="viewer" style={`--r: ${ratio.toFixed(4)}`}>
+    <div class="layers">
+      {steps.map((s, i) => (
+        <div class="layer" data-layer={i} data-active={i === last ? '' : undefined} aria-hidden={i === last ? undefined : 'true'}>
+          <Picture src={s.src} alt={s.alt} formats={['avif', 'webp']} widths={[640, 1200, 1800, 2400]} sizes="(min-width: 52rem) 60vw, 100vw" loading="lazy" />
+        </div>
+      ))}
+    </div>
+    <div class="controls">
+      <input
+        id={`${id}-range`}
+        type="range"
+        min="0"
+        max={last}
+        step="1"
+        value={last}
+        list={`${id}-ticks`}
+        aria-label={t(lang, 'projects.model.label')}
+        aria-valuetext={steps[last].label}
+        data-labels={JSON.stringify(steps.map((s) => s.label))}
+      />
+      <datalist id={`${id}-ticks`}>{steps.map((_, i) => <option value={i} />)}</datalist>
+      <p class="current" aria-hidden="true" data-current>{steps[last].label}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-model-slider]')) {
+    const range = root.querySelector<HTMLInputElement>('input[type=range]')!;
+    const current = root.querySelector<HTMLElement>('[data-current]')!;
+    const layers = [...root.querySelectorAll<HTMLElement>('[data-layer]')];
+    const labels: string[] = JSON.parse(range.dataset.labels ?? '[]');
+    const show = () => {
+      const i = Number(range.value);
+      layers.forEach((l, j) => {
+        l.toggleAttribute('data-active', j === i);
+        // Only the visible level is announced; the others are stacked underneath.
+        if (j === i) l.removeAttribute('aria-hidden');
+        else l.setAttribute('aria-hidden', 'true');
+      });
+      range.setAttribute('aria-valuetext', labels[i]);
+      current.textContent = labels[i];
+    };
+    range.addEventListener('input', show);
+    show();
+  }
+</script>
+
+<style>
+  .model { display: grid; gap: var(--space-m); padding-block: var(--space-l); border-block-start: 1px solid var(--line); }
+  @media (min-width: 52rem) { .model { grid-template-columns: 1fr 2fr; column-gap: var(--space-l); align-items: start; } }
+  .intro h2 { font-size: var(--step-2); margin-block-end: var(--space-xs); }
+  .hint { color: var(--muted); }
+  /* Without JavaScript there is nothing to slide: say nothing about sliding. */
+  :global(html:not(.js)) .hint { display: none; }
+  .viewer { display: grid; gap: var(--space-s); inline-size: min(100%, calc(80svh * var(--r))); }
+  .layers { display: grid; aspect-ratio: var(--r); background: #fff; overflow: hidden; }
+  .layer { grid-area: 1 / 1; opacity: 0; transition: opacity 0.35s var(--ease); }
+  .layer[data-active] { opacity: 1; }
+  .layer :global(img) { inline-size: 100%; block-size: 100%; object-fit: contain; }
+  @media (prefers-reduced-motion: reduce) { .layer { transition: none; } }
+  .controls { display: none; align-items: center; gap: var(--space-s); }
+  :global(html.js) .controls { display: flex; }
+  .controls input { flex: 1; min-inline-size: 0; accent-color: var(--accent-text); cursor: pointer; }
+  .current { margin: 0; min-inline-size: 9em; font-size: var(--step--1); color: var(--text); text-align: end; }
+</style>

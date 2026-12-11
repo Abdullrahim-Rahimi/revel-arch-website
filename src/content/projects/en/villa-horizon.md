@@ -1,6 +1,6 @@
 ---
 placeholder: false
-updated: "2026-12-10"
+updated: "2026-12-11"
 title: "Villa Horizon"
 description: "A contemporary villa in Al-Qusour for two brothers and their families: a floor for each family, a shared rooftop, and a fully coordinated BIM design."
 type: "villa"
@@ -30,6 +30,22 @@ gallery:
     alt: "Render of the dining and living area opening onto the garden"
   - src: "../../../assets/projects/villa-horizon/08-bim-model.jpg"
     alt: "BIM model of the villa, showing the coordinated building systems in one wireframe view"
+model:
+  - src: "../../../assets/projects/villa-horizon/model-1-ground-floor.jpg"
+    alt: "BIM model of Villa Horizon cut at the ground floor, showing its rooms, the stair and the garden"
+    label: "Ground floor"
+  - src: "../../../assets/projects/villa-horizon/model-2-first-floor.jpg"
+    alt: "The BIM model cut at the first floor"
+    label: "First floor"
+  - src: "../../../assets/projects/villa-horizon/model-3-second-floor.jpg"
+    alt: "The BIM model cut at the second floor"
+    label: "Second floor"
+  - src: "../../../assets/projects/villa-horizon/model-4-roof.jpg"
+    alt: "The BIM model cut at roof level, showing the rooftop rooms"
+    label: "Roof"
+  - src: "../../../assets/projects/villa-horizon/model-5-complete.jpg"
+    alt: "The complete BIM model of Villa Horizon"
+    label: "Complete villa"
 featured: true
 order: 2
 isRender: true

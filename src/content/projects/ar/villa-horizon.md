@@ -1,6 +1,6 @@
 ---
 placeholder: false
-updated: "2026-12-10"
+updated: "2026-12-11"
 title: "فيلا هورايزن"
 description: "فيلا معاصرة في القصور لأخوين وعائلتيهما: دور لكل عائلة، وسطح مشترك، وتصميم منسّق بالكامل بنمذجة معلومات البناء (BIM)."
 type: "villa"
@@ -30,6 +30,22 @@ gallery:
     alt: "تصوّر لمنطقة الطعام والمعيشة المنفتحة على الحديقة"
   - src: "../../../assets/projects/villa-horizon/08-bim-model.jpg"
     alt: "نموذج BIM للفيلا يُظهر أنظمة المبنى المنسّقة في منظر هيكلي واحد"
+model:
+  - src: "../../../assets/projects/villa-horizon/model-1-ground-floor.jpg"
+    alt: "نموذج BIM لفيلا هورايزن مقطوعاً عند الدور الأرضي، تظهر فيه الغرف والدرج والحديقة"
+    label: "الدور الأرضي"
+  - src: "../../../assets/projects/villa-horizon/model-2-first-floor.jpg"
+    alt: "نموذج BIM مقطوعاً عند الدور الأول"
+    label: "الدور الأول"
+  - src: "../../../assets/projects/villa-horizon/model-3-second-floor.jpg"
+    alt: "نموذج BIM مقطوعاً عند الدور الثاني"
+    label: "الدور الثاني"
+  - src: "../../../assets/projects/villa-horizon/model-4-roof.jpg"
+    alt: "نموذج BIM مقطوعاً عند مستوى السطح، تظهر فيه غرف السطح"
+    label: "السطح"
+  - src: "../../../assets/projects/villa-horizon/model-5-complete.jpg"
+    alt: "نموذج BIM الكامل لفيلا هورايزن"
+    label: "الفيلا كاملة"
 featured: true
 order: 2
 isRender: true

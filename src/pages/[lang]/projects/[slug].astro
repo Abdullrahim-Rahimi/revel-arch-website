@@ -6,6 +6,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import LastUpdated from '../../../components/LastUpdated.astro';
 import WhatsAppButton from '../../../components/WhatsAppButton.astro';
 import Ph from '../../../components/Ph.astro';
+import ModelSlider from '../../../components/ModelSlider.astro';
 import { LANGS, localizedPath, t, type Lang } from '../../../i18n/utils';
 import { getProjects, getServices, slugOf } from '../../../lib/content';
 import { projectLd } from '../../../lib/seo';
@@ -98,6 +99,8 @@ const num = (n: number) => new Intl.NumberFormat(lang === 'ar' ? 'ar-KW-u-nu-lat
         })}
       </div>
     )}
+
+    {d.model && <ModelSlider lang={lang} steps={d.model} />}
 
     {d.quote && (
       <blockquote class="quote"><p>“{d.quote.text}”</p><footer>— {d.quote.by}</footer></blockquote>

@@ -16,6 +16,11 @@
   { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/4.png", "to": "src/assets/projects/villa-horizon/06-living-room.jpg" },
   { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/5.png", "to": "src/assets/projects/villa-horizon/07-dining.jpg" },
   { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/AI Post/6.png", "to": "src/assets/projects/villa-horizon/08-bim-model.jpg", "pad": "3:2", "quality": 85 },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/ISO_Mahmeed_Qusoor_Villa._page-0001.jpg", "to": "src/assets/projects/villa-horizon/model-1-ground-floor.jpg", "crop": [8, 44, 3453, 3255], "quality": 90 },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/ISO_Mahmeed_Qusoor_Villa._page-0002.jpg", "to": "src/assets/projects/villa-horizon/model-2-first-floor.jpg", "crop": [56, 46, 3453, 3255], "quality": 90 },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/ISO_Mahmeed_Qusoor_Villa._page-0003.jpg", "to": "src/assets/projects/villa-horizon/model-3-second-floor.jpg", "crop": [0, 0, 3453, 3255], "quality": 90 },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/ISO_Mahmeed_Qusoor_Villa._page-0004.jpg", "to": "src/assets/projects/villa-horizon/model-4-roof.jpg", "crop": [24, 94, 3453, 3255], "quality": 90 },
+  { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Adnan/24.06/ISO_Mahmeed_Qusoor_Villa._page-0005.jpg", "to": "src/assets/projects/villa-horizon/model-5-complete.jpg", "crop": [570, 134, 3453, 3255], "quality": 90 },
 
   { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/1.png", "to": "src/assets/projects/seavana-chalet/01-street-corner.jpg" },
   { "from": "docs/reference/owner-assets/round-2/rvl website content - draft/Hadi/25.04/2.png", "to": "src/assets/projects/seavana-chalet/02-front.jpg" },

@@ -63,6 +63,12 @@ const projects = defineCollection({
             .refine((c) => c.text || c.images.length > 0, 'a story chapter needs text or images'),
         )
         .default([]),
+      /**
+       * Views of the BIM model cut at each level, bottom to top, ending with the complete model;
+       * shown with a floor-by-floor slider. All images must share one size and framing
+       * (align them with "crop" in scripts/image-sources.json).
+       */
+      model: z.array(z.object({ src: image(), alt: z.string(), label: z.string() })).min(2).optional(),
       featured: z.boolean().default(false),
       order: z.number().default(0),
       quote: z.object({ text: z.string(), by: z.string() }).optional(),

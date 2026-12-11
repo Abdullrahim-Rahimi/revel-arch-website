@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { organizationLd, personLd, breadcrumbLd, faqLd, projectLd } from '../../src/lib/seo';
+import { organizationLd, personLd, breadcrumbLd, faqLd, projectLd, videoLd } from '../../src/lib/seo';
 import { siteConfig } from '../../src/site.config';
 
 const roundTrip = (x: unknown) => JSON.parse(JSON.stringify(x));
@@ -74,6 +74,16 @@ describe('projectLd', () => {
     expect(p.dateCreated).toBe('2025');
     const noYear = projectLd({ name: 'V', description: 'D', url: 'u', image: [], location: 'L', type: 'chalet' });
     expect('dateCreated' in noYear).toBe(false);
+  });
+});
+
+describe('videoLd', () => {
+  it('describes a film with an ISO 8601 duration and the firm as creator', () => {
+    const v = videoLd({ name: 'Film', description: 'D', contentUrl: 'https://rvl.design/videos/a.mp4', thumbnailUrl: 'https://rvl.design/p.jpg', uploadDate: '2026-12-11', duration: 21.37 });
+    expect(v['@type']).toBe('VideoObject');
+    expect(v.duration).toBe('PT21S');
+    expect(v.thumbnailUrl).toEqual(['https://rvl.design/p.jpg']);
+    expect(v.creator['@id']).toBe('https://rvl.design/#org');
   });
 });
 

@@ -1,0 +1,49 @@
+---
+// A project film. Nothing is downloaded until the visitor presses play (preload="none");
+// the poster frame and the description stand in for it until then.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { t, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  src: string;
+  poster: ImageMetadata;
+  width: number;
+  height: number;
+  description: string;
+}
+const { lang, src, poster, width, height, description } = Astro.props;
+// Poster at the film's own resolution; the player is never wider than that.
+const posterImg = await getImage({ src: poster, width: Math.min(width, poster.width), format: 'webp' });
+const ratio = (width / height).toFixed(4);
+---
+<section class="film" data-project-video aria-labelledby="film-title">
+  <div class="intro">
+    <h2 id="film-title">{t(lang, 'projects.video.title')}</h2>
+    <p id="film-description" class="description">{description}</p>
+  </div>
+  <video
+    class="player"
+    controls
+    playsinline
+    preload="none"
+    poster={posterImg.src}
+    width={width}
+    height={height}
+    aria-describedby="film-description"
+    style={`--r: ${ratio}`}
+  >
+    <source src={src} type="video/mp4" />
+    <a href={src}>{t(lang, 'projects.video.fallback')}</a>
+  </video>
+</section>
+
+<style>
+  .film { display: grid; gap: var(--space-m); padding-block: var(--space-l); border-block-start: 1px solid var(--line); }
+  @media (min-width: 52rem) { .film { grid-template-columns: 1fr 2fr; column-gap: var(--space-l); align-items: start; } }
+  .intro h2 { font-size: var(--step-2); margin-block-end: var(--space-xs); }
+  .description { color: var(--muted); }
+  /* Portrait film: as tall as the screen allows, never wider than its column. */
+  .player { inline-size: min(100%, calc(80svh * var(--r))); block-size: auto; aspect-ratio: var(--r); background: #000; }
+</style>

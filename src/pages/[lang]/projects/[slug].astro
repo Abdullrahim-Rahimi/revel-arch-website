@@ -7,9 +7,10 @@ import LastUpdated from '../../../components/LastUpdated.astro';
 import WhatsAppButton from '../../../components/WhatsAppButton.astro';
 import Ph from '../../../components/Ph.astro';
 import ModelSlider from '../../../components/ModelSlider.astro';
+import ProjectVideo from '../../../components/ProjectVideo.astro';
 import { LANGS, localizedPath, t, type Lang } from '../../../i18n/utils';
 import { getProjects, getServices, slugOf } from '../../../lib/content';
-import { projectLd } from '../../../lib/seo';
+import { projectLd, videoLd } from '../../../lib/seo';
 import { siteConfig } from '../../../site.config';
 
 export async function getStaticPaths() {
@@ -45,9 +46,18 @@ const crumbs = [
   { name: d.title, path },
 ];
 const ld = projectLd({ name: heading, description: d.description, url: canonical, image: images, location: d.location, type: d.type, year: d.year, lang });
+const vld = d.video && videoLd({
+  name: heading,
+  description: d.video.description,
+  contentUrl: new URL(d.video.src, siteConfig.url).href,
+  thumbnailUrl: new URL((await getImage({ src: d.video.poster, format: 'jpeg', width: Math.min(720, d.video.poster.width) })).src, siteConfig.url).href,
+  uploadDate: d.updated.toISOString().slice(0, 10),
+  duration: d.video.duration,
+  lang,
+});
 const num = (n: number) => new Intl.NumberFormat(lang === 'ar' ? 'ar-KW-u-nu-latn' : 'en-GB').format(n);
 ---
-<BaseLayout lang={lang} title={heading} description={d.description} path={path} breadcrumbs={crumbs} jsonLd={[ld]} ogImage={images[0]}>
+<BaseLayout lang={lang} title={heading} description={d.description} path={path} breadcrumbs={crumbs} jsonLd={vld ? [ld, vld] : [ld]} ogImage={images[0]}>
   <article class="container page">
     <Breadcrumbs lang={lang} items={crumbs} />
     <header class="page-head">
@@ -100,6 +110,8 @@ const num = (n: number) => new Intl.NumberFormat(lang === 'ar' ? 'ar-KW-u-nu-lat
     )}
 
     {d.model && <ModelSlider lang={lang} steps={d.model} />}
+
+    {d.video && <ProjectVideo lang={lang} src={d.video.src} poster={d.video.poster} width={d.video.width} height={d.video.height} description={d.video.description} />}
 
     {d.quote && (
       <blockquote class="quote"><p>“{d.quote.text}”</p><footer>— {d.quote.by}</footer></blockquote>

@@ -41,6 +41,13 @@ story:
         alt: "تصوّر من الأسفل لشرفة بدرابزين معدني أسود وزعانف بيضاء عمودية"
       - src: "../../../assets/projects/seavana-chalet/09-side-entrance.jpg"
         alt: "تصوّر لجانب الشاليه: كتلة مدخل مكسوّة بلون داكن، ونافذة شريطية طويلة في الأعلى، ومزروعات على امتداد الشارع"
+video:
+  src: "/videos/seavana-chalet-reel.mp4"
+  poster: "../../../assets/projects/seavana-chalet/video-poster.jpg"
+  width: 720
+  height: 1280
+  duration: 21.4
+  description: "فيلم قصير عن الشاليه: قارب كاياك على الشاطئ، والواجهة، والشاليه كما يُرى من الشاطئ، والمسبح، ومنظر جوي للساحل. ويُختتم بشعار رڤيل وعبارتَي «صمّم تجربة حياتك» و«احجز استشارتك الآن»."
 featured: true
 order: 3
 ---

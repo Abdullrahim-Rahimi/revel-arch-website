@@ -69,6 +69,19 @@ const projects = defineCollection({
        * (align them with "crop" in scripts/image-sources.json).
        */
       model: z.array(z.object({ src: image(), alt: z.string(), label: z.string() })).min(2).optional(),
+      /** A short film of the project: an H.264 MP4 in public/videos/ (see README → Video). */
+      video: z
+        .object({
+          src: z.string().regex(/^\/videos\/[a-z0-9-]+\.mp4$/),
+          poster: image(),
+          width: z.number(),
+          height: z.number(),
+          /** Seconds. */
+          duration: z.number(),
+          /** What the film shows, for visitors who cannot watch it and for search engines. */
+          description: z.string(),
+        })
+        .optional(),
       featured: z.boolean().default(false),
       order: z.number().default(0),
       quote: z.object({ text: z.string(), by: z.string() }).optional(),

@@ -101,3 +101,35 @@ describe.each(['en', 'ar'] as const)('story layout in %s', (lang) => {
     expect(work.image).toHaveLength(1 + 10); // cover + the ten images the owner placed in the story
   });
 });
+
+// The owner's idea for Villa Horizon: a slider through the BIM model, one level at a time.
+const MODEL = ['model-1-ground-floor', 'model-2-first-floor', 'model-3-second-floor', 'model-4-roof', 'model-5-complete'];
+describe.each(['en', 'ar'] as const)('floor-by-floor model slider in %s', (lang) => {
+  const sec = load(`/${lang}/projects/villa-horizon/`).querySelector('[data-model-slider]')!;
+  it('shows the five views of the model, bottom to top, all the same size', () => {
+    expect(sec).not.toBeNull();
+    const imgs = sec.querySelectorAll('[data-layer] img');
+    expect(imgs.map((i) => imgName(i.getAttribute('src')!))).toEqual(MODEL);
+    for (const i of imgs) expect(i.getAttribute('alt')!.length).toBeGreaterThan(10);
+    // Same size and framing, or the building would jump as the slider moves.
+    expect(new Set(imgs.map((i) => `${i.getAttribute('width')}x${i.getAttribute('height')}`)).size).toBe(1);
+  });
+  it('starts on the complete model, the only view shown or announced without JavaScript', () => {
+    const layers = sec.querySelectorAll('[data-layer]');
+    expect(layers.map((l) => l.hasAttribute('data-active'))).toEqual([false, false, false, false, true]);
+    expect(layers.map((l) => l.getAttribute('aria-hidden') ?? null)).toEqual(['true', 'true', 'true', 'true', null]);
+  });
+  it('has a labelled range control naming each level', () => {
+    const range = sec.querySelector('input[type=range]')!;
+    expect([range.getAttribute('min'), range.getAttribute('max'), range.getAttribute('value')]).toEqual(['0', '4', '4']);
+    expect(range.getAttribute('aria-label')).toBeTruthy();
+    const labels = JSON.parse(range.getAttribute('data-labels')!);
+    expect(labels).toHaveLength(5);
+    expect(range.getAttribute('aria-valuetext')).toBe(labels[4]);
+    expect(labels[0]).toBe(lang === 'en' ? 'Ground floor' : 'الدور الأرضي');
+  });
+  it('appears only on projects that supply a model', () => {
+    for (const slug of SLUGS.filter((s) => s !== 'villa-horizon'))
+      expect(load(`/${lang}/projects/${slug}/`).querySelector('[data-model-slider]')).toBeNull();
+  });
+});

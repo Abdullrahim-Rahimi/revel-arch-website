@@ -37,6 +37,7 @@ src/assets/           images (placeholders in src/assets/placeholders/)
 1. Optimise the images first (see **Images** below): add each original to `scripts/image-sources.json` with `"to": "src/assets/projects/<slug>/NN-name.jpg"`, then run `node scripts/optimize-images.mjs`. Ask for originals of at least 2500 px on the long side.
 2. Create `src/content/projects/en/<slug>.md` and `src/content/projects/ar/<slug>.md`. Copy an existing project file and edit it. Fields: `title`, `description` (≤ 160 characters), `type` (`villa` | `chalet` | `commercial`), `location`, optional `plotArea`, `builtArea`, `floors`, `year`, `status` (`completed` | `under-construction` | `designed` | `concept`), `services`, `cover`, `coverAlt`, `gallery` (`src` + `alt`), `featured`, `isRender`, and optional `quote`.
    - When the owner says which images go with which paragraph ("IMAGE 3 & 4"), use `story` instead of `gallery`. The Markdown body is the opening paragraph; each `story` item is the next paragraph (`text`, optional) followed by its one or two `images` (`src` + `alt`). Pairs are shown side by side at one height, uncropped. See `seavana-chalet.md`.
+   - For a floor-by-floor slider through the BIM model, add `model`: one view per level, bottom to top, ending with the complete model (`src`, `alt`, `label`). The views must share one size and framing; see `villa-horizon.md`.
 3. Set `placeholder: false` and update `updated:` to today.
 4. `npm run build && npm run test:dist`.
 
@@ -55,7 +56,7 @@ Bracketed tokens such as `[YEAR]` or `[NUMBER]` mark facts only the owner can su
 
 ### Images
 
-Never commit the owner's originals directly (renders arrive as 2–30 MB PNGs). `node scripts/optimize-images.mjs` reads `scripts/image-sources.json` and writes web-ready JPEGs into `src/assets/`: at most 2400 px on the long side, sRGB, metadata stripped, transparency flattened. Astro then generates the responsive AVIF/WebP sizes at build time. For floor plans and drawings, add `"pad": "3:2"` (and the drawing's paper colour as `"background"`) so the gallery shows the whole sheet instead of cropping it. The originals stay in `docs/reference/owner-assets/` (gitignored).
+Never commit the owner's originals directly (renders arrive as 2–30 MB PNGs). `node scripts/optimize-images.mjs` reads `scripts/image-sources.json` and writes web-ready JPEGs into `src/assets/`: at most 2400 px on the long side, sRGB, metadata stripped, transparency flattened. Astro then generates the responsive AVIF/WebP sizes at build time. For floor plans and drawings, add `"pad": "3:2"` (and the drawing's paper colour as `"background"`) so the gallery shows the whole sheet instead of cropping it. For a series that must line up exactly (the `model` slider views), add `"crop": [left, top, width, height]` in original pixels so every view is cut to the same window. The originals stay in `docs/reference/owner-assets/` (gitignored).
 
 `node scripts/make-placeholder-images.mjs` regenerates the placeholder images, and `node scripts/make-og.mjs` regenerates the default social-sharing image (`public/og-default.jpg`). Replace the logo recreation in `src/components/Logo.astro` with the owner's vector logo once it is supplied.
 

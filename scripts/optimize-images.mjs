@@ -6,6 +6,7 @@
 //
 // Manifest: an array of
 //   { "from": "<original, relative to the repo>", "to": "src/assets/.../<name>.jpg",
+//     "crop": [l, t, w, h],  optional: cut this window (original pixels) first, e.g. to align a series of views
 //     "pad": "3:2",          optional: pad (never crop) to this ratio, e.g. for floor plans and drawings
 //     "background": "#fff",  optional: fill for transparency and padding (default white)
 //     "quality": 82 }        optional: JPEG quality (default 82; drawings look cleaner at 90)
@@ -31,16 +32,25 @@ let after = 0;
 
 for (const it of items) {
   const background = it.background ?? '#ffffff';
-  const { width: w, height: h } = await sharp(it.from).metadata();
-  // Canvas before scaling: the image itself, or the image padded out to the requested ratio.
+  const meta = await sharp(it.from).metadata();
+  const [w, h] = it.crop ? it.crop.slice(2) : [meta.width, meta.height];
+  // Canvas before scaling: the image (or its crop window) itself, or padded out to the requested ratio.
   let [cw, ch] = [w, h];
   if (it.pad) {
     const [a, b] = it.pad.split(':').map(Number);
     [cw, ch] = [Math.max(w, Math.round(h * (a / b))), Math.max(h, Math.round(w * (b / a)))];
   }
   const scale = Math.min(1, MAX / Math.max(cw, ch));
-  const img = sharp(it.from)
-    .rotate()
+  const src = sharp(it.from).rotate();
+  if (it.crop) {
+    const [left, top, width, height] = it.crop;
+    if (left < 0 || top < 0 || left + width > meta.width || top + height > meta.height) {
+      console.error(`optimize-images: crop ${it.crop} is outside ${it.from} (${meta.width}×${meta.height})`);
+      process.exit(1);
+    }
+    src.extract({ left, top, width, height });
+  }
+  const img = src
     .resize(Math.round(cw * scale), Math.round(ch * scale), { fit: 'contain', background })
     .flatten({ background });
 

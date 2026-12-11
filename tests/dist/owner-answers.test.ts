@@ -132,6 +132,7 @@ describe('round 2: projects', () => {
   it.each(['en', 'ar'])('project pages in %s carry no placeholders of their own', (lang) => {
     for (const slug of REAL) {
       const main = load(`/${lang}/projects/${slug}/`).querySelector('main')!;
+      for (const code of main.querySelectorAll('script, style')) code.remove(); // only visible text counts
       const own = main.querySelectorAll('[data-placeholder]').filter((e) => e.getAttribute('data-placeholder') !== 'arabic-unreviewed');
       expect(own).toHaveLength(0);
       expect(main.text).not.toMatch(/\[[^\]]*\]/);
